@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+
+
+<!-- 1. WELCOME FILE LIST (Sets the landing page) -->
+    <!-- When you visit the root URL, the server looks for these files in order in src/main/webapp/ -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+        <welcome-file>index.js</welcome-file>
+    </welcome-file-list>
+
+    <!-- 2. SERVLET DECLARATION (Defines a servlet class) -->
+    <servlet>
+        <servlet-name>SSE_chat_servlet</servlet-name>
+        <servlet-class>org.wkd.chat.sse.servlet.SSE_chat_servlet</servlet-class>
+    </servlet>
+
+    <!-- 3. SERVLET MAPPING (Maps a URL pattern to the defined servlet) -->
+    <!-- When a user visits /mywebapp/query, this servlet handles the request -->
+    <servlet-mapping>
+        <servlet-name>SSE_chat_servlet</servlet-name>
+        <url-pattern>/SSE_chat_servlet/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- SSEHandler servlet RESTful Service gateway  -->
+    <servlet>
+        <servlet-name>RestCheckPoint</servlet-name>
+        <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+
+        <init-param>
+            <param-name>jersey.config.server.provider.packages</param-name>
+            <param-value>org.wkd.RestService</param-value>
+        </init-param>
+
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RestCheckPoint</servlet-name>
+        <url-pattern>/abr/*</url-pattern>
+    </servlet-mapping>
+
+</web-app>
